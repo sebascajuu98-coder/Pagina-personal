@@ -11,10 +11,9 @@ body {
     padding: 0;
 }
 
-.container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 20px;
+body.modo-oscuro {
+    background: #121212;
+    color: #f3f4f6;
 }
 
 header {
@@ -27,8 +26,14 @@ header {
     border: 1px solid #dedfe4;
     border-radius: 14px;
     padding: 24px;
-    margin-bottom: 24px;
+    margin: 24px auto 16px;
+    max-width: 1100px;
     box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+}
+
+body.modo-oscuro header {
+    background-color: #1e1e28;
+    border-color: #333;
 }
 
 header h1 {
@@ -39,6 +44,11 @@ header h1 {
     flex: 1;
     min-width: 220px;
     text-align: left;
+}
+
+body.modo-oscuro header h1,
+body.modo-oscuro .subtitle {
+    color: #f3f4f6;
 }
 
 .profile-image {
@@ -71,14 +81,29 @@ header .subtitle {
     font-size: 1.05rem;
 }
 
-section {
-    max-width: 800px;
-    margin: 0 auto 20px;
+main {
+    max-width: 1100px;
+    margin: 0 auto 32px;
+    padding: 0 16px;
+}
+
+.section,
+.contacto {
+    margin-bottom: 20px;
+}
+
+.section {
     padding: 22px;
     background-color: #ffffff;
     border-radius: 12px;
     border: 1px solid #e1e4eb;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+body.modo-oscuro .section {
+    background-color: #1c1c26;
+    border-color: #2c2c3b;
+    box-shadow: 0 4px 12px rgba(255, 255, 255, 0.04);
 }
 
 h2 {
@@ -89,10 +114,20 @@ h2 {
     padding-bottom: 8px;
 }
 
+body.modo-oscuro h2 {
+    color: #b3d4ff;
+    border-color: #3a3a4d;
+}
+
 p,
 li {
     font-size: 1rem;
     color: #3d4d63;
+}
+
+body.modo-oscuro p,
+body.modo-oscuro li {
+    color: #d7dae1;
 }
 
 ul {
@@ -114,11 +149,16 @@ a:hover {
     text-decoration: underline;
 }
 
+body.modo-oscuro a {
+    color: #8ab4f8;
+}
+
 .contacto-container {
     display: flex;
     gap: 20px;
     justify-content: center;
     flex-wrap: wrap;
+    align-items: stretch;
 }
 
 .card {
@@ -126,47 +166,71 @@ a:hover {
     padding: 18px;
     border-radius: 12px;
     width: min(240px, 100%);
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     text-align: center;
     border: 1px solid #dbe1ee;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+body.modo-oscuro .card {
+    background: #23232f;
+    border-color: #3a3a4d;
+    box-shadow: 0 6px 18px rgba(255, 255, 255, 0.05);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+button {
+    display: inline-block;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #0056d6;
+    color: #ffffff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+button:hover,
+button:focus {
+    background-color: #0041a8;
+    outline: none;
+    transform: translateY(-1px);
+}
+
+.interactive {
+    text-align: center;
+}
+
+#texto {
+    margin-bottom: 16px;
 }
 
 footer {
     text-align: center;
-    padding: 14px;
-    background-color: #f3f6fa;
-    border-top: 1px solid #dde2e8;
-    color: #59738d;
+    padding: 20px 16px;
+    color: #58637a;
 }
 
-@media (max-width: 768px) {
+body.modo-oscuro footer {
+    color: #b7bfcf;
+}
+
+@media (max-width: 720px) {
     header {
-        text-align: center;
-        justify-content: center;
         padding: 18px;
     }
 
-    header h1 {
-        text-align: center;
-    }
-
-    .profile-image-wrapper,
-    .profile-image {
-        margin: 0 auto;
-    }
-
-    section {
-        margin: 0 10px 20px;
-        padding: 16px;
+    .section,
+    .contacto {
+        padding: 18px;
     }
 }
 
-@media (max-width: 480px) {
-    h1 {
-        font-size: 1.7rem;
-    }
-
-    .header-info .subtitle {
-        font-size: .95rem;
-    }
-}
